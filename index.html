@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>のんびり ぼくじょう ライフ DX</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="panel hero">
+      <h1>のんびり ぼくじょう ライフ DX</h1>
+      <p>たくさんそだてて、たくさんであって、まいにちイベント。</p>
+      <div class="hero-actions">
+        <button id="helpBtn" class="ghost">📘 あそびかた</button>
+      </div>
+      <div class="status-row">
+        <span id="dayText">1にちめ</span>
+        <span id="seasonText">きせつ: はる</span>
+        <span id="weatherText">てんき: はれ</span>
+        <span id="moneyText">おかね: 0G</span>
+        <span id="energyText">たいりょく: 0</span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <article class="panel">
+        <h2>はたけ</h2>
+        <div id="toolBar" class="tools"></div>
+        <div id="farmGrid" class="farm-grid" aria-label="はたけ"></div>
+        <section class="panel ranch-panel">
+          <h2>ぼくじょう</h2>
+          <p id="animalText" class="sub"></p>
+          <div id="ranchField" class="ranch-field" aria-label="ぼくじょうエリア"></div>
+          <div class="row-buttons">
+            <button id="feedChickenBtn" class="ghost">にわとりにエサ</button>
+            <button id="feedCowBtn" class="ghost">うしにエサ</button>
+            <button id="feedSheepBtn" class="ghost">ひつじにエサ</button>
+            <button id="feedGoatBtn" class="ghost">やぎにエサ</button>
+            <button id="feedDuckBtn" class="ghost">あひるにエサ</button>
+          </div>
+        </section>
+        <section class="panel lake-panel">
+          <h2>うみ</h2>
+          <p id="lakeText" class="sub">さかながいるよ。つりをしてみよう。</p>
+          <div id="lakeField" class="lake-field" aria-label="うみエリア"></div>
+          <button id="fishBtn" class="ghost full">🎣 つりをする</button>
+        </section>
+      </article>
+
+      <aside class="side-stack">
+        <article class="panel">
+          <div class="action-head">
+            <h2>こうどう</h2>
+            <div class="action-mini-buttons">
+              <button id="saveBtn" class="ghost">セーブ</button>
+              <button id="loadBtn" class="ghost">ロード</button>
+              <button id="newBtn" class="ghost">さいしょから</button>
+            </div>
+          </div>
+          <button id="sleepBtn" class="primary full">ねる（つぎのひへ）</button>
+        </article>
+
+        <article class="panel">
+          <h2>おみせ</h2>
+          <div id="shopList" class="list"></div>
+          <h3>道具強化</h3>
+          <div id="upgradeList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>しゅっか</h2>
+          <p id="todaySalesText" class="sub">きょうのうりあげ: 0G</p>
+          <button id="sellAllBtn" class="ghost full">しゅっかばこをぜんぶうる</button>
+          <div id="shipList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>おてつだいこびと（さいだい20にん）</h2>
+          <p id="helperStatus" class="sub"></p>
+          <div id="helperList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>じゅうにんこうりゅう</h2>
+          <div id="residentList" class="list"></div>
+          <button id="greetBtn" class="ghost full">あいさつする</button>
+          <p id="residentInfo" class="sub"></p>
+        </article>
+
+        <article class="panel">
+          <h2>おねがい（3けん）</h2>
+          <div id="questList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>もちもの</h2>
+          <ul id="inventoryList" class="inventory"></ul>
+        </article>
+
+        <article class="panel">
+          <h2>はたけのかくだい</h2>
+          <p id="landStatus" class="sub"></p>
+          <button id="buyLandBtn" class="ghost full">とちをかう</button>
+        </article>
+      </aside>
+    </section>
+
+    <section class="layout bottom-layout">
+      <article class="panel">
+        <h2>きせつカレンダー</h2>
+        <p id="calendarText" class="sub"></p>
+        <ul id="festivalList" class="inventory"></ul>
+      </article>
+
+      <article class="panel">
+        <h2>イベントログ（さいしん20けん）</h2>
+        <ul id="eventLog" class="inventory"></ul>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>ずかん（にゅうしゅチェック）</h2>
+      <p id="encyclopediaSummary" class="sub"></p>
+      <div id="encyclopediaList" class="encyclopedia"></div>
+      <p id="messageText" class="message">ようこそ。</p>
+    </section>
+  </main>
+
+  <div id="helpModal" class="help-modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-card">
+      <div class="help-head">
+        <h2 id="helpTitle">📘 かんたんマニュアル</h2>
+        <button id="helpCloseBtn" class="ghost">とじる</button>
+      </div>
+      <div class="help-body">
+        <h3>1. ゲームのもくひょう</h3>
+        <p>はたけとぼくじょうでアイテムをあつめて、おかねをふやそう。</p>
+        <h3>2. まずやること</h3>
+        <p>くわでたがやす → たねをまく → 水やり → 育ったらしゅうかく。</p>
+        <h3>3. しゅっか</h3>
+        <p>しゅっかでうって おかねをゲット。たねは うれません。</p>
+        <h3>4. どうぶつ</h3>
+        <p>さいしょは にわとりだけ。ほかのどうぶつは おみせでかえる。エサをあげると つぎのひに もらえる。</p>
+        <h3>5. 天気</h3>
+        <p>あめ・あらしの日は自動で水やり済みになる。</p>
+        <h3>6. こびと</h3>
+        <p>やとうと あさに じどうで てつだう。こびとごとに「はたけ」か「ぼくじょう」をえらべる。</p>
+        <h3>7. どうぐきょうか</h3>
+        <p>どうぐをつよくすると いちどにできるはんいが ひろがる。レベル6は2れつ、レベル7は3れつ。</p>
+        <h3>8. 1にちのおわり</h3>
+        <p>「ねる（つぎのひへ）」でひがすすみ、さくもつ・イベントがすすむ。</p>
+        <h3>9. セーブ</h3>
+        <p>セーブとロードでつづきから遊べる。</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
