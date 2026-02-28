@@ -1,9 +1,9 @@
 const SAVE_KEY = "farm_mvp_save_v3";
 const LEGACY_KEYS = ["farm_mvp_save_v2", "farm_mvp_save_v1"];
 const GRID_SIZE = 5;
-const DEV_INFINITE_ENERGY = true;
-const DEV_INFINITE_MONEY = true;
-const DEV_ALL_ITEMS_OWNED = true;
+const DEV_INFINITE_ENERGY = false;
+const DEV_INFINITE_MONEY = false;
+const DEV_ALL_ITEMS_OWNED = false;
 const INITIAL_PLOTS = 25;
 const MAX_PLOTS = 100;
 const LAND_EXPAND_STEP = 5;
